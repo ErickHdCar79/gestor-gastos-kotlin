@@ -1,26 +1,16 @@
 fun main() {
-    // 1.- Crear lista conceptos vacía
     val conceptos = mutableListOf<String>()
-
-    // 2.- Crear lista categorias vacía
     val categorias = mutableListOf<String>()
-
-    // 3.- Crear lista montos vacía
     val montos = mutableListOf<Double>()
 
-    // 4 y 5.- Llamar a registrarGasto y verificar si se desea agregar otro registro
     do {
         registrarGasto(conceptos, categorias, montos)
-
         print("¿Desea agregar otro registro? (S/N): ")
-        val respuesta = readln().trim().lowercase()
+        val respuesta = readln()
         println()
     } while (respuesta == "s" || respuesta == "si")
-
-    // 6.- Llamar a mostrarGastos
     mostrarGastos(conceptos, categorias, montos)
 }
-
 
 fun registrarGasto(
     conceptos: MutableList<String>,
@@ -79,7 +69,6 @@ fun registrarGasto(
     println("\nGasto registrado correctamente.")
 }
 
-
 fun mostrarGastos(
     conceptos: List<String>,
     categorias: List<String>,
@@ -87,7 +76,6 @@ fun mostrarGastos(
 ) {
     println("GASTOS REGISTRADOS")
     println()
-
     for (i in conceptos.indices) {
         println(
             "${i + 1}. ${conceptos[i].padEnd(12)} | " +
